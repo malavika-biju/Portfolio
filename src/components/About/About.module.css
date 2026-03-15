@@ -1,0 +1,89 @@
+.aboutContent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.textContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.textContent p {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.textContent strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.imageContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.decoration {
+  position: absolute;
+  color: var(--accent-secondary);
+  font-size: 1.5rem;
+  font-weight: bold;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.8;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+.decor1 { top: 10%; right: 10%; animation-delay: 0s; }
+.decor2 { top: 20%; right: -5%; animation-delay: 0.5s; font-size: 2rem; }
+.decor3 { bottom: 20%; left: -5%; animation-delay: 1s; }
+.decor4 { bottom: 10%; right: 0%; animation-delay: 1.5s; font-size: 1.8rem; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.aboutImage {
+  position: relative;
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  z-index: 1;
+}
+
+/* Remove previous border effects */
+.imageWrapper::before,
+.imageWrapper::after {
+  display: none;
+}
+
+@media (max-width: 992px) {
+  .aboutContent {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .imageContainer {
+    order: -1;
+  }
+
+  .imageWrapper {
+    max-width: 300px;
+  }
+}
