@@ -1,3 +1,7 @@
+.featuredContainer {
+  margin-bottom: 3rem;
+}
+
 .projectsGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -14,6 +18,71 @@
   flex-direction: column;
 }
 
+.featuredCard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  overflow: hidden;
+}
+
+.mockupContainer {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+}
+
+.featuredCard .mockupContainer {
+  border-right: 1px solid var(--border-color);
+  border-bottom: none;
+}
+
+.mockupHeader {
+  height: 32px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.dot:nth-child(1) { background: #ff5f56; }
+.dot:nth-child(2) { background: #ffbd2e; }
+.dot:nth-child(3) { background: #27c93f; }
+
+.mockupImage {
+  position: relative;
+  width: 100%;
+  padding-bottom: 60%;
+  background: var(--bg-secondary);
+}
+
+.featuredCard .mockupImage {
+  height: 100%;
+  padding-bottom: 0;
+}
+
+.placeholderGradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
 .projectCard:hover {
   transform: translateY(-8px);
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(99, 102, 241, 0.1);
@@ -25,6 +94,16 @@
   display: flex;
   flex-direction: column;
   flex: 1;
+}
+
+.featuredBadge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-primary);
+  margin-bottom: 0.75rem;
 }
 
 .projectHeader {
@@ -76,6 +155,26 @@
   margin-top: auto;
 }
 
+.featuresList {
+  margin-bottom: 2rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.featuresList li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.featuresList li svg {
+  color: var(--accent-secondary);
+}
+
 .techTag {
   font-size: 0.8rem;
   color: var(--text-secondary);
@@ -90,6 +189,19 @@
     grid-template-columns: 1fr;
   }
   
+  .featuredCard {
+    grid-template-columns: 1fr;
+  }
+
+  .featuredCard .mockupImage {
+    padding-bottom: 60%;
+  }
+
+  .featuredCard .mockupContainer {
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
   .cardContent {
     padding: 2rem;
   }

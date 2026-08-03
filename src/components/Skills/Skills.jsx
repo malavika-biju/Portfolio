@@ -1,28 +1,38 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Code2, Globe, Database, Wrench } from 'lucide-react';
+import { Code2, Layers, Database, Wrench, Cloud, CheckCircle2 } from 'lucide-react';
 import styles from './Skills.module.css';
 
 const skillCategories = [
   {
-    title: 'Programming',
+    title: 'Languages',
     icon: <Code2 size={24} />,
-    skills: ['Python', 'Java', 'JavaScript']
+    skills: ['Python', 'C#', 'JavaScript', 'SQL', 'PHP'],
+    color: 'blue'
   },
   {
-    title: 'Web Development',
-    icon: <Globe size={24} />,
-    skills: ['HTML5', 'CSS3', 'React', 'Django']
+    title: 'Frameworks & Libraries',
+    icon: <Layers size={24} />,
+    skills: ['React.js', 'ASP.NET', 'Django', 'Framer Motion', 'Chart.js', 'REST APIs'],
+    color: 'emerald'
   },
   {
-    title: 'Database',
+    title: 'Databases',
     icon: <Database size={24} />,
-    skills: ['MySQL', 'SQLite']
+    skills: ['SQL Server', 'MySQL', 'SQLite'],
+    color: 'blue'
   },
   {
     title: 'Tools',
     icon: <Wrench size={24} />,
-    skills: ['Git', 'VS Code', 'GitHub']
+    skills: ['Git', 'GitHub', 'Visual Studio', 'Postman', 'Cursor', 'Claude Code'],
+    color: 'emerald'
+  },
+  {
+    title: 'Cloud & DevOps',
+    icon: <Cloud size={24} />,
+    skills: ['Cloud Computing', 'Netlify', 'CI/CD Basics'],
+    color: 'blue'
   }
 ];
 
@@ -30,27 +40,37 @@ const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.1
-    }
+    transition: { staggerChildren: 0.12 }
   }
 };
 
 const itemVariants = {
-  hidden: { y: 20, opacity: 0 },
+  hidden: { y: 30, opacity: 0 },
   visible: {
     y: 0,
     opacity: 1,
-    transition: { duration: 0.5 }
+    transition: { duration: 0.5, ease: [0.4, 0, 0.2, 1] }
   }
 };
 
 const Skills = () => {
   return (
     <section id="skills" className="section-container">
-      <h2 className="section-title">Technical Skills</h2>
-      
-      <motion.div 
+      <motion.div
+        className="section-header"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.6 }}
+      >
+        <span className="section-label">Skills</span>
+        <h2 className="section-title">Technical Skills</h2>
+        <p className="section-subtitle">
+          Technologies and tools I use to bring ideas to life.
+        </p>
+      </motion.div>
+
+      <motion.div
         className={styles.skillsGrid}
         variants={containerVariants}
         initial="hidden"
@@ -58,20 +78,27 @@ const Skills = () => {
         viewport={{ once: true, margin: "-50px" }}
       >
         {skillCategories.map((category, index) => (
-          <motion.div key={index} className={styles.skillCard} variants={itemVariants}>
+          <motion.div
+            key={index}
+            className={`${styles.skillCard} ${styles[category.color]}`}
+            variants={itemVariants}
+            whileHover={{ y: -6, transition: { duration: 0.25 } }}
+          >
             <div className={styles.cardHeader}>
               <div className={styles.iconWrapper}>
                 {category.icon}
               </div>
-              <h3>{category.title}</h3>
+              <h3 className={styles.cardTitle}>{category.title}</h3>
             </div>
             <div className={styles.skillsList}>
               {category.skills.map((skill, idx) => (
                 <span key={idx} className={styles.skillTag}>
+                  <CheckCircle2 size={14} className={styles.skillIcon} />
                   {skill}
                 </span>
               ))}
             </div>
+            <div className={styles.cardGlow}></div>
           </motion.div>
         ))}
       </motion.div>

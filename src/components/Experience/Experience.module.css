@@ -1,44 +1,12 @@
-.timeline {
-  position: relative;
-  max-width: 800px;
+.experienceGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 900px;
   margin: 0 auto;
-  padding-left: 2rem;
 }
 
-.timeline::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 2px;
-  background: var(--border-color);
-}
-
-.timelineItem {
-  position: relative;
-  margin-bottom: 3rem;
-}
-
-.timelineDot {
-  position: absolute;
-  left: -2rem;
-  top: 0;
-  transform: translateX(-50%);
-  width: 40px;
-  height: 40px;
-  background: var(--bg-secondary);
-  border: 2px solid var(--accent-primary);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent-primary);
-  z-index: 1;
-  box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
-}
-
-.timelineContent {
+.experienceCard {
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: 16px;
@@ -46,38 +14,75 @@
   transition: all var(--transition-normal);
 }
 
-.timelineContent:hover {
-  transform: translateY(-5px);
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+.experienceCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--card-hover-border);
+  box-shadow: var(--card-hover-shadow);
 }
 
-.timelineHeader {
-  margin-bottom: 1.5rem;
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.companyIcon {
+  width: 56px;
+  height: 56px;
+  background: var(--accent-primary-subtle);
+  color: var(--accent-primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.headerInfo {
+  flex: 1;
 }
 
 .role {
   font-size: 1.5rem;
   color: var(--text-primary);
   margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.companyMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.05rem;
 }
 
 .company {
-  font-size: 1.1rem;
-  color: var(--accent-secondary);
-  font-weight: 500;
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.duration {
+  color: var(--text-muted);
+}
+
+.companyMeta span:not(:last-child)::after {
+  content: "•";
+  margin-left: 1rem;
+  color: var(--text-dim);
 }
 
 .responsibilities {
   list-style: none;
-  padding: 0;
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .responsibilities li {
   position: relative;
-  padding-left: 1.5rem;
-  margin-bottom: 0.75rem;
+  padding-left: 1.75rem;
   color: var(--text-secondary);
   font-size: 1.05rem;
   line-height: 1.6;
@@ -92,17 +97,12 @@
 }
 
 @media (max-width: 768px) {
-  .timeline {
-    padding-left: 1rem;
-  }
-  
-  .timelineDot {
-    left: -1rem;
-    width: 32px;
-    height: 32px;
-  }
-  
-  .timelineContent {
+  .experienceCard {
     padding: 1.5rem;
+  }
+  
+  .cardHeader {
+    flex-direction: column;
+    gap: 1rem;
   }
 }

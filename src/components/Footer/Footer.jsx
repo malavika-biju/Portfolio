@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Heart } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { Link } from 'react-scroll';
 import styles from './Footer.module.css';
 
@@ -23,7 +23,7 @@ const Footer = () => {
             &copy; {new Date().getFullYear()} Malavika Biju. All rights reserved.
           </p>
           <p className={styles.madeWith}>
-            Designed & Built with <Heart size={16} className={styles.heart} />
+            Built with React + Vite + Framer Motion | Designed & Developed by Malavika Biju
           </p>
         </div>
       </div>
